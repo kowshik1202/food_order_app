@@ -1,0 +1,327 @@
+1️⃣ What is a Backend?
+
+Backend handles:
+
+APIs
+
+Database
+
+Authentication
+
+Business logic
+
+User never sees backend directly
+
+Backend talks to Frontend + Database
+
+2️⃣ What is Node.js?
+
+Node.js allows JavaScript to run outside the browser
+
+Used to build server-side applications
+
+Non-blocking and fast
+
+3️⃣ What is Express.js?
+
+Express is a Node.js framework
+
+Used to:
+
+Create APIs easily
+
+Handle routes
+
+Handle requests & responses
+
+Example:
+
+app.get("/", (req, res) => {
+  res.send("HELLO WORLD");
+});
+
+4️⃣ Project Initialization (Important Notes)
+Steps:
+
+Create folder → foodorder
+
+Run:
+
+npm init
+
+
+Entry point → server.js
+
+Install packages:
+
+npm install express nodemon dotenv cors mongoose
+
+5️⃣ package.json (Notes)
+
+package.json stores:
+
+Project info
+
+Dependencies
+
+Scripts
+
+Scripts Explanation:
+"start": "node server.js"
+
+
+Runs project normally
+
+"dev": "nodemon server.js"
+
+
+Auto restarts server when code changes
+
+6️⃣ server.js (Entry File)
+Why server.js?
+
+Main file where app starts
+
+Creates Express server
+
+Loads middleware
+
+Connects routes
+
+Important Code:
+const express = require("express");
+const app = express();
+
+7️⃣ Middleware (VERY IMPORTANT)
+What is Middleware?
+
+Middleware runs between request and response
+
+Flow:
+Request → Middleware → Controller → Response
+
+Types of Middleware:
+
+Built-in
+
+Custom
+
+Third-party
+
+Example:
+app.use(express.json());
+
+Why Middleware is used?
+
+Parse JSON
+
+Authentication
+
+Authorization
+
+Error handling
+
+8️⃣ express.json() Middleware
+
+Converts request body into JavaScript object
+
+Without this → req.body will be undefined
+
+9️⃣ CORS Middleware
+app.use(cors());
+
+Why CORS?
+
+Allows frontend & backend to communicate
+
+Prevents browser security issues
+
+🔟 dotenv & .env File
+What is .env?
+
+Stores secret values
+
+Not pushed to GitHub
+
+Example:
+PORT=8080
+JWT_SECRET=mysecret
+MONGO_URI=your_mongo_url
+
+Why use .env?
+
+Security
+
+Easy configuration
+
+Environment-based values
+
+1️⃣1️⃣ Folder Structure (Notes)
+foodorder
+│
+├── controllers
+├── routes
+├── models
+├── middlewares
+├── services
+├── server.js
+├── .env
+
+1️⃣2️⃣ Routes (Notes)
+What are Routes?
+
+Routes define API endpoints
+
+Example:
+
+GET /api/users
+POST /api/login
+
+Example Code:
+router.get("/", testApiController);
+
+Routes Should:
+
+Only handle URL
+
+Call controller
+
+No logic inside routes
+
+1️⃣3️⃣ Controllers (Notes)
+What are Controllers?
+
+Handle request & response
+
+Control application flow
+
+Example:
+const testApiController = (req, res) => {
+  res.send("HELLO WORLD");
+};
+
+Controllers Should:
+
+Validate input
+
+Call services
+
+Send response
+
+1️⃣4️⃣ Models (Notes)
+What are Models?
+
+Define database structure
+
+Use Mongoose
+
+Example:
+const userSchema = new mongoose.Schema({
+  userName: String,
+  email: String,
+  password: String
+});
+
+Models:
+
+Create
+
+Read
+
+Update
+
+Delete data
+
+1️⃣5️⃣ Middlewares Folder (Custom Middleware)
+Example: Auth Middleware
+const authMiddleware = (req, res, next) => {
+  // verify token
+  next();
+};
+
+Why Auth Middleware?
+
+Protect APIs
+
+Allow only logged-in users
+
+Verify JWT token
+
+1️⃣6️⃣ Services (Notes)
+What is service.js?
+
+Contains business logic
+
+Keeps controller clean
+
+Example:
+const createUser = async (data) => {
+  return await userModel.create(data);
+};
+
+Why Services?
+
+Reusable logic
+
+Clean architecture
+
+Easy maintenance
+
+1️⃣7️⃣ Request Flow (VERY IMPORTANT ⭐)
+Client
+ ↓
+Route
+ ↓
+Middleware
+ ↓
+Controller
+ ↓
+Service
+ ↓
+Model
+ ↓
+Database
+
+1️⃣8️⃣ Why MVC Architecture?
+
+M → Model (Database)
+
+V → View (Frontend)
+
+C → Controller (Logic)
+
+Benefits:
+
+Clean code
+
+Scalable
+
+Easy debugging
+
+1️⃣9️⃣ Summary (Quick Revision)
+
+Express → Backend framework
+
+Routes → URL handling
+
+Controllers → Logic & response
+
+Models → Database
+
+Middleware → Security & validation
+
+Services → Business logic
+
+.env → Secret values
+
+2️⃣0️⃣ How to Run Project
+npm install
+npm run dev
+
+
+
+
+
+
+->Used populate method to get the details of inner id like when you order you get food id instead of that you get details of id
+

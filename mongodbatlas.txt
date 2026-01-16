@@ -1,0 +1,4 @@
+kowshikkick1202_db_user
+Nlk3xGRZ7uinBeKI
+
+mongodb+srv://kowshikkick1202_db_user:Nlk3xGRZ7uinBeKI@cluster0.zifnanc.mongodb.net/
